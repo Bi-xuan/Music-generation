@@ -1,0 +1,564 @@
+{
+  "args": {
+    "data": "data",
+    "out": "runs",
+    "steps": 1000,
+    "interval": 100,
+    "batch": 4,
+    "seeds": [
+      7,
+      13,
+      23
+    ],
+    "lr": 0.003
+  },
+  "torch": "1.9.1",
+  "numpy": "1.21.5",
+  "dataset": {
+    "sample_rate": 16000,
+    "tracks": [
+      {
+        "file": "track_00.npy",
+        "source": "John Lopker _ Popular USA Majority LIVE - Red States Blue _ Power to the People.mp3",
+        "artist": "John Lopker",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 5287924,
+        "samples": 1909009,
+        "seconds": 119.3130625
+      },
+      {
+        "file": "track_01.npy",
+        "source": "One Man Book - Country Wedding.mp3.mp3",
+        "artist": "One Man Book",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 11379456,
+        "samples": 4032479,
+        "seconds": 252.0299375
+      },
+      {
+        "file": "track_02.npy",
+        "source": "One Man Book - Dancing in the Fields.mp3.mp3",
+        "artist": "One Man Book",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 10488960,
+        "samples": 3731490,
+        "seconds": 233.218125
+      },
+      {
+        "file": "track_03.npy",
+        "source": "One Man Book - Gone Too Soon.mp3.mp3",
+        "artist": "One Man Book",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 9726336,
+        "samples": 3459198,
+        "seconds": 216.199875
+      },
+      {
+        "file": "track_04.npy",
+        "source": "One Man Book - Live For the Moment.mp3.mp3",
+        "artist": "One Man Book",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 6551424,
+        "samples": 2311077,
+        "seconds": 144.4423125
+      },
+      {
+        "file": "track_05.npy",
+        "source": "One Man Book - Still Waiting For You.mp3.mp3",
+        "artist": "One Man Book",
+        "split": "train",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 6293376,
+        "samples": 2269850,
+        "seconds": 141.865625
+      },
+      {
+        "file": "track_06.npy",
+        "source": "Ron Milazzo - Condoleezza Rice.mp3",
+        "artist": "Ron Milazzo",
+        "split": "test",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 17271833,
+        "samples": 6253852,
+        "seconds": 390.86575
+      },
+      {
+        "file": "track_07.npy",
+        "source": "Ron Milazzo - Working Day Labor All Across This Land (explicit).mp3",
+        "artist": "Ron Milazzo",
+        "split": "test",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 12734342,
+        "samples": 4618569,
+        "seconds": 288.6605625
+      },
+      {
+        "file": "track_08.npy",
+        "source": "legacyAlli - RF6 - Country Currents.mp3",
+        "artist": "legacyAlli",
+        "split": "val",
+        "source_rate": 44100,
+        "channels": 2,
+        "frames": 10723972,
+        "samples": 3878197,
+        "seconds": 242.3873125
+      }
+    ]
+  },
+  "runs": [
+    {
+      "seed": 7,
+      "model": "baseline",
+      "config": {
+        "attention": false,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 54272,
+      "seconds": 22.457410125,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.1341442511333755,
+          "val": 6.954079791541224
+        },
+        {
+          "step": 200,
+          "train": 6.126669854861819,
+          "val": 6.2323766969660825
+        },
+        {
+          "step": 300,
+          "train": 5.721789244105175,
+          "val": 6.025097466225253
+        },
+        {
+          "step": 400,
+          "train": 5.5970368506237955,
+          "val": 5.847413246521041
+        },
+        {
+          "step": 500,
+          "train": 5.458019758606005,
+          "val": 5.736330533739839
+        },
+        {
+          "step": 600,
+          "train": 5.455616273542972,
+          "val": 5.649835707600202
+        },
+        {
+          "step": 700,
+          "train": 5.3216496481279885,
+          "val": 5.5547537877029844
+        },
+        {
+          "step": 800,
+          "train": 5.31098512433584,
+          "val": 5.677687846452975
+        },
+        {
+          "step": 900,
+          "train": 5.209314887029982,
+          "val": 5.559077689519652
+        },
+        {
+          "step": 1000,
+          "train": 5.223384560679966,
+          "val": 5.480624643147372
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.480624643147372,
+      "test": {
+        "track_06.npy": 5.1330404824823,
+        "track_07.npy": 4.780389669927146
+      },
+      "test_mean": 4.956715076204723,
+      "bypass": null
+    },
+    {
+      "seed": 7,
+      "model": "attention",
+      "config": {
+        "attention": true,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 58368,
+      "seconds": 29.637742708,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.115026198749964,
+          "val": 6.91461407273448
+        },
+        {
+          "step": 200,
+          "train": 6.125876584884719,
+          "val": 6.183659816391115
+        },
+        {
+          "step": 300,
+          "train": 5.708255306731584,
+          "val": 5.932363259997133
+        },
+        {
+          "step": 400,
+          "train": 5.564493474790116,
+          "val": 5.802080361077944
+        },
+        {
+          "step": 500,
+          "train": 5.436748989062782,
+          "val": 5.698639460911686
+        },
+        {
+          "step": 600,
+          "train": 5.442126398124532,
+          "val": 5.6610243614195515
+        },
+        {
+          "step": 700,
+          "train": 5.328378754834197,
+          "val": 5.545117277307671
+        },
+        {
+          "step": 800,
+          "train": 5.313747206984536,
+          "val": 5.550627321969508
+        },
+        {
+          "step": 900,
+          "train": 5.233813406326679,
+          "val": 5.532401052085526
+        },
+        {
+          "step": 1000,
+          "train": 5.241575729764821,
+          "val": 5.522183670286924
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.522183670286924,
+      "test": {
+        "track_06.npy": 5.176782700387566,
+        "track_07.npy": 4.836877715568338
+      },
+      "test_mean": 5.006830207977952,
+      "bypass": {
+        "track_06.npy": 5.3948002483764625,
+        "track_07.npy": 5.066232682369581
+      }
+    },
+    {
+      "seed": 13,
+      "model": "baseline",
+      "config": {
+        "attention": false,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 54272,
+      "seconds": 22.706450790999995,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.303509326050054,
+          "val": 6.902587669924946
+        },
+        {
+          "step": 200,
+          "train": 6.090520240175607,
+          "val": 6.242616543998455
+        },
+        {
+          "step": 300,
+          "train": 5.752743008374499,
+          "val": 6.077896032550979
+        },
+        {
+          "step": 400,
+          "train": 5.665018641287575,
+          "val": 5.970172119443295
+        },
+        {
+          "step": 500,
+          "train": 5.456710107280029,
+          "val": 5.79386113821056
+        },
+        {
+          "step": 600,
+          "train": 5.450250304767153,
+          "val": 5.693114410763561
+        },
+        {
+          "step": 700,
+          "train": 5.414907935368255,
+          "val": 5.577231834179428
+        },
+        {
+          "step": 800,
+          "train": 5.317637282564399,
+          "val": 5.556910342655648
+        },
+        {
+          "step": 900,
+          "train": 5.316447599456364,
+          "val": 5.529817571699928
+        },
+        {
+          "step": 1000,
+          "train": 5.278783120305512,
+          "val": 5.496448014429162
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.496448014429162,
+      "test": {
+        "track_06.npy": 5.120935698579634,
+        "track_07.npy": 4.764095754112597
+      },
+      "test_mean": 4.942515726346116,
+      "bypass": null
+    },
+    {
+      "seed": 13,
+      "model": "attention",
+      "config": {
+        "attention": true,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 58368,
+      "seconds": 31.942068792,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.30187444521234,
+          "val": 6.910466195160971
+        },
+        {
+          "step": 200,
+          "train": 6.083222266455139,
+          "val": 6.14138923253145
+        },
+        {
+          "step": 300,
+          "train": 5.71183817658152,
+          "val": 5.916969931333826
+        },
+        {
+          "step": 400,
+          "train": 5.632546583219558,
+          "val": 5.791966899796125
+        },
+        {
+          "step": 500,
+          "train": 5.40485319326301,
+          "val": 5.6954135823294525
+        },
+        {
+          "step": 600,
+          "train": 5.398469861116012,
+          "val": 5.68498167367173
+        },
+        {
+          "step": 700,
+          "train": 5.370710492284855,
+          "val": 5.548682004707768
+        },
+        {
+          "step": 800,
+          "train": 5.297767621281228,
+          "val": 5.4993945286929
+        },
+        {
+          "step": 900,
+          "train": 5.289847541597101,
+          "val": 5.6131497228815235
+        },
+        {
+          "step": 1000,
+          "train": 5.269922371193533,
+          "val": 5.466645570817773
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.466645570817773,
+      "test": {
+        "track_06.npy": 5.111380879943481,
+        "track_07.npy": 4.757640707779931
+      },
+      "test_mean": 4.9345107938617065,
+      "bypass": {
+        "track_06.npy": 5.32607703448542,
+        "track_07.npy": 4.980447091184271
+      }
+    },
+    {
+      "seed": 23,
+      "model": "baseline",
+      "config": {
+        "attention": false,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 54272,
+      "seconds": 26.534525165999995,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.3128311847265675,
+          "val": 7.1607782153722574
+        },
+        {
+          "step": 200,
+          "train": 6.151128862864309,
+          "val": 6.209501026600845
+        },
+        {
+          "step": 300,
+          "train": 5.714326569479286,
+          "val": 6.004079982411262
+        },
+        {
+          "step": 400,
+          "train": 5.589247023720126,
+          "val": 5.861891605983926
+        },
+        {
+          "step": 500,
+          "train": 5.450212062704914,
+          "val": 5.760101330807155
+        },
+        {
+          "step": 600,
+          "train": 5.412451723864122,
+          "val": 5.661585153848353
+        },
+        {
+          "step": 700,
+          "train": 5.354026809608916,
+          "val": 5.622328221979757
+        },
+        {
+          "step": 800,
+          "train": 5.309801897456517,
+          "val": 5.6505046126229015
+        },
+        {
+          "step": 900,
+          "train": 5.237335191378682,
+          "val": 5.545916953638521
+        },
+        {
+          "step": 1000,
+          "train": 5.325854599864013,
+          "val": 5.540376102584348
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.540376102584348,
+      "test": {
+        "track_06.npy": 5.1827313653025975,
+        "track_07.npy": 4.849562768935014
+      },
+      "test_mean": 5.016147067118806,
+      "bypass": null
+    },
+    {
+      "seed": 23,
+      "model": "attention",
+      "config": {
+        "attention": true,
+        "width": 32,
+        "layers": 6,
+        "context": 256
+      },
+      "num_params": 58368,
+      "seconds": 35.7964145,
+      "history": [
+        {
+          "step": 100,
+          "train": 7.268313104068203,
+          "val": 7.055863767853406
+        },
+        {
+          "step": 200,
+          "train": 6.089306403824082,
+          "val": 6.176578559728828
+        },
+        {
+          "step": 300,
+          "train": 5.6821016504805515,
+          "val": 6.01387774803959
+        },
+        {
+          "step": 400,
+          "train": 5.57933023233879,
+          "val": 5.8192844735743545
+        },
+        {
+          "step": 500,
+          "train": 5.428718699456327,
+          "val": 5.7286252595267255
+        },
+        {
+          "step": 600,
+          "train": 5.393843947445473,
+          "val": 5.633280872606461
+        },
+        {
+          "step": 700,
+          "train": 5.326576104920566,
+          "val": 5.630719212519692
+        },
+        {
+          "step": 800,
+          "train": 5.279571358070253,
+          "val": 5.6150099517267495
+        },
+        {
+          "step": 900,
+          "train": 5.2155665802163504,
+          "val": 5.57329865544769
+        },
+        {
+          "step": 1000,
+          "train": 5.306340368246074,
+          "val": 5.514627010581989
+        }
+      ],
+      "best_step": 1000,
+      "val": 5.514627010581989,
+      "test": {
+        "track_06.npy": 5.176646339643264,
+        "track_07.npy": 4.856059607051839
+      },
+      "test_mean": 5.016352973347551,
+      "bypass": {
+        "track_06.npy": 5.4087407750944365,
+        "track_07.npy": 5.093693797167786
+      }
+    }
+  ]
+}
