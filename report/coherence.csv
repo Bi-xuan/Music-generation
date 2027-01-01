@@ -1,0 +1,7 @@
+Measure,WaveNet,With attention,Held-out music
+Peak onset autocorrelation,0.0609,0.0651,0.1785
+Pulse persistence,-0.0234,-0.0215,0.0638
+Adjacent chroma similarity,0.8990,0.9064,0.7732
+Expected similarity after shuffling,0.9028,0.9077,0.3722
+Chroma difference,-0.0038,-0.0012,0.4010
+Frames with a detectable period,0.0%,0.0%,70.0%

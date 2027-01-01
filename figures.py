@@ -1,4 +1,5 @@
 """Build the report figures and numerical tables from the local experiment."""
+import csv
 import json
 from pathlib import Path
 
@@ -56,12 +57,12 @@ def results(metrics):
         base, att = a[i], b[i]
         bypass = np.mean(list(att["bypass"].values()))
         rows.append([base["test_mean"], att["test_mean"], delta[i], bypass])
-    table = []
-    for label, vals in zip([*seeds, "Mean", "SD"], [*rows, np.mean(rows, 0), np.std(rows, 0, ddof=1)]):
-        if label == "Mean":
-            table.append(r"\midrule")
-        table.append(str(label)+" & "+" & ".join(f"${v:.4f}$" for v in vals)+r" \\")
-    (REPORT / "scores.tex").write_text("\n".join(table)+"\n")
+    with (REPORT / "scores.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle, lineterminator="\n")
+        writer.writerow(["Seed", "WaveNet", "With attention", "Difference", "Branch bypassed"])
+        values = [*rows, np.mean(rows, 0), np.std(rows, 0, ddof=1)]
+        for label, vals in zip([*seeds, "Mean", "SD"], values):
+            writer.writerow([label, *(f"{v:.4f}" for v in vals)])
     for group in groups:
         print(group[0]["model"], group[0]["num_params"], "steps", [r["best_step"] for r in group])
         print("Mean val, test, time", [np.mean([r[k] for r in group]) for k in ["val","test_mean","seconds"]])

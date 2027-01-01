@@ -8,3 +8,17 @@ data/
 runs/
 *.pt
 *.wav
+
+# Local typesetting files
+report/*.tex
+report/*.cls
+report/*.bib
+report/*.sty
+report/*.bbl
+report/*.bcf
+report/*.blg
+report/*.run.xml
+report/*.aux
+report/*.out
+report/*.log
+report/build.sh
